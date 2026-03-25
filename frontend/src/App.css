@@ -1,0 +1,79 @@
+/* PAGE */
+.page {
+  background: #eef2f7;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.logo {
+  color: #2c7be5;
+  font-weight: 600;
+}
+
+/* CONTAINER */
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+/* CARD */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  width: 400px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.cardTitle {
+  margin-bottom: 15px;
+}
+
+/* UPLOAD BOX */
+.uploadBox {
+  border-radius: 12px;
+  cursor: pointer;
+  color: #4a90e2;
+  transition: 0.3s;
+}
+
+.uploadBox:hover {
+  background: #f0f7ff;
+}
+
+/* IMAGE */
+.preview {
+  width: 200px;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+
+/* LOADING */
+.loading {
+  margin-top: 10px;
+  color: #555;
+}
+
+/* PLACEHOLDER */
+.placeholder {
+  color: #999;
+}
+
+/* RESULT COLORS */
+.stroke {
+  color: #e74c3c;
+}
+
+.normal {
+  color: #2ecc71;
+}
