@@ -3,7 +3,7 @@ MODEL_PATHS = {
     "densenet": "artifacts/densenet121_best.pth"
 }
 
-DEVICE = "cuda"  # will fallback in code
+DEVICE = "cuda"
 
 EPSILON = 0.01
 PGD_EPSILON = 0.03

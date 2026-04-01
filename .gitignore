@@ -12,6 +12,8 @@ artifacts/*.pth
 # Logs
 logs/
 
+data/
+
 # Node
 node_modules/
 build/
