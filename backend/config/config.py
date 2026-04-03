@@ -1,6 +1,8 @@
 MODEL_PATHS = {
-    "resnet": "artifacts/resnet50_best.pth",
-    "densenet": "artifacts/densenet121_best.pth"
+    "resnet_baseline": "artifacts/resnet50_baseline.pth",
+    "resnet_adv": "artifacts/resnet50_adv.pth",
+    "densenet_baseline": "artifacts/densenet121_baseline.pth",
+    "densenet_adv": "artifacts/densenet121_adv.pth"
 }
 
 DEVICE = "cuda"

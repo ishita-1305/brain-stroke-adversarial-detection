@@ -20,25 +20,13 @@ function App() {
     formData.append("image", file);
 
     try {
-      const res1 = await fetch(`${BASE_URL}/api/predict`, {
+      const res = await fetch(`${BASE_URL}/api/compare`, {
         method: "POST",
         body: formData,
       });
-      const predictData = await res1.json();
 
-      const formData2 = new FormData();
-      formData2.append("image", file);
-
-      const res2 = await fetch(`${BASE_URL}/api/adversarial`, {
-        method: "POST",
-        body: formData2,
-      });
-      const advData = await res2.json();
-
-      setResult({
-        predict: predictData,
-        adv: advData,
-      });
+      const data = await res.json();
+      setResult(data);
     } catch (err) {
       console.error(err);
     }
@@ -68,7 +56,7 @@ function App() {
 
           <label className="uploadBox">
             <input type="file" onChange={handleUpload} hidden />
-            <p>📤 Upload Brain MRI Scan</p>
+            <p>Upload Brain MRI Scan</p>
             <p>Click to browse (JPG, PNG)</p>
           </label>
 
@@ -82,45 +70,36 @@ function App() {
         {/* RIGHT CARD */}
         <div className="card">
           {!result && (
-            <div className="placeholder">
-              <p>No prediction yet</p>
-              <span>Upload an MRI scan to begin</span>
-            </div>
-          )}
+          <div className="placeholder">
+            <p>No prediction yet</p>
+            <span>Upload an MRI scan to compare models</span>
+          </div>
+        )}
 
-          {result && (
-            <>
-              <h3 className={isStroke ? "stroke" : "normal"}>
-                {isStroke ? "⚠ Stroke Detected" : "✅ Normal"}
-              </h3>
+        {result && (
+          <>
+            <h3 className="compareTitle">Model Comparison</h3>
 
-              <p><b>Confidence:</b> {result.predict.confidence.toFixed(5)}</p>
+            {Object.entries(result.results).map(([model, data]) => (
+              <div
+                key={model}
+                className={`resultRow ${
+                  result.best_model === model ? "bestModel" : ""
+                }`}
+              >
+                <p><b>{model}</b></p>
+                <p>Prediction: {data.class}</p>
+                <p>Confidence: {data.confidence.toFixed(5)}</p>
+              </div>
+            ))}
 
-              <hr />
+            <hr />
 
-              <h4>Adversarial Analysis</h4>
-
-              <p>
-                Original: {result.adv.original.class} (
-                {result.adv.original.confidence.toFixed(5)})
-              </p>
-
-              <p>
-                Adversarial: {result.adv.adversarial.class} (
-                {result.adv.adversarial.confidence.toFixed(5)})
-              </p>
-
-              <p>
-                Detected:{" "}
-                {result.adv.detection.is_adversarial ? "⚠ YES" : "NO"}
-              </p>
-
-              <p>
-                Confidence Drop:{" "}
-                {result.adv.detection.confidence_drop.toFixed(5)}
-              </p>
-            </>
-          )}
+            <h3 className="best">
+              Best Model: {result.best_model}
+            </h3>
+          </>
+        )}
         </div>
 
       </div>

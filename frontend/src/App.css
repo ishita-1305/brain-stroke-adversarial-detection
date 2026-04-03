@@ -77,3 +77,25 @@
 .normal {
   color: #2ecc71;
 }
+
+.compareTitle {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.resultRow {
+  padding: 1px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: #f5f5f5;
+}
+
+.bestModel {
+  background: #d4f8d4;
+  border: 2px solid #4caf50;
+}
+
+.best {
+  color: #2e7d32;
+  margin-top: 10px;
+}

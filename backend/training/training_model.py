@@ -10,7 +10,7 @@ from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, roc_curve,
 
 DATA_DIR = "data"
 
-MODEL_NAME = "resnet50"
+MODEL_NAME = "densenet121"
 BATCH_SIZE = 16
 EPOCHS = 10
 LR = 1e-4
